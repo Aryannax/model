@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Item IDs MUST match the destination IDs in navigation/nav_graph.xml
+         so NavigationUI.setupWithNavController can bind tabs to destinations. -->
+    <item
+        android:id="@+id/dashboardFragment"
+        android:icon="@drawable/ic_dashboard"
+        android:title="@string/nav_dashboard" />
+    <item
+        android:id="@+id/learnFragment"
+        android:icon="@drawable/ic_learn"
+        android:title="@string/nav_learn" />
+    <item
+        android:id="@+id/flashcardsFragment"
+        android:icon="@drawable/ic_flashcards"
+        android:title="@string/nav_flashcards" />
+    <item
+        android:id="@+id/tutorFragment"
+        android:icon="@drawable/ic_tutor"
+        android:title="@string/nav_tutor" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/ic_profile"
+        android:title="@string/nav_profile" />
+</menu>

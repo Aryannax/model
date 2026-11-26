@@ -1,0 +1,17 @@
+// Top-level build file for the AI Learning Platform Android application.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Android Gradle Plugin 8.4.2 pairs with Gradle 8.6 (minimum supported) and JDK 17.
+        classpath 'com.android.tools.build:gradle:8.4.2'
+        // Applied conditionally in :app only when google-services.json exists.
+        classpath 'com.google.gms:google-services:4.4.2'
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}

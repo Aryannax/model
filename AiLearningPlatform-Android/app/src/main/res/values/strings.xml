@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI Learning Platform</string>
+
+    <!-- Navigation: auth flow -->
+    <string name="nav_splash">Splash</string>
+    <string name="nav_login">Sign in</string>
+    <string name="nav_register">Create account</string>
+    <string name="nav_forgot_password">Reset password</string>
+
+    <!-- Navigation: bottom bar -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_learn">Learn</string>
+    <string name="nav_flashcards">Flashcards</string>
+    <string name="nav_tutor">Tutor</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Navigation: admin -->
+    <string name="nav_admin_dashboard">Admin overview</string>
+    <string name="nav_admin_users">Manage users</string>
+    <string name="nav_admin_content">Manage content</string>
+
+    <!-- Reusable state layouts -->
+    <string name="state_loading">Loading…</string>
+    <string name="state_empty_title">Nothing here yet</string>
+    <string name="state_empty_description">Content will appear here once this feature is available.</string>
+    <string name="state_error_title">Something went wrong</string>
+    <string name="state_error_description">An unexpected error occurred. Please try again later.</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Learn smarter, one topic at a time</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to continue your learning journey.</string>
+    <string name="login_email_hint">Email</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_action">Sign in</string>
+    <string name="login_preview_dashboard">Continue to dashboard (Phase 1 preview)</string>
+    <string name="login_forgot_link">Forgot password?</string>
+    <string name="login_no_account">Don\'t have an account?</string>
+    <string name="login_register_link">Create one</string>
+    <string name="login_phase_note">Authentication is implemented in Phase 2 (Firebase Auth).</string>
+
+    <!-- Register -->
+    <string name="register_title">Create your account</string>
+    <string name="register_subtitle">Start learning with AI-generated roadmaps.</string>
+    <string name="register_name_hint">Display name</string>
+    <string name="register_email_hint">Email</string>
+    <string name="register_password_hint">Password (min. 8 characters)</string>
+    <string name="register_action">Create account</string>
+    <string name="register_have_account">Already have an account?</string>
+    <string name="register_login_link">Sign in</string>
+    <string name="register_phase_note">Registration and Google Sign-In (Credential Manager) arrive in Phase 2.</string>
+
+    <!-- Forgot password -->
+    <string name="forgot_title">Reset your password</string>
+    <string name="forgot_subtitle">Enter your email and we\'ll send you a reset link.</string>
+    <string name="forgot_action">Send reset link</string>
+    <string name="forgot_back_link">Back to sign in</string>
+    <string name="forgot_phase_note">Password reset emails are sent in Phase 2 (Firebase Auth).</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Dashboard</string>
+    <string name="dashboard_description">Your learning overview: progress, streaks and recommendations will appear here.</string>
+
+    <!-- Learn -->
+    <string name="learn_title">Learn</string>
+    <string name="learn_description">Subjects, chapters, topics and your AI-generated learning roadmap live here.</string>
+
+    <!-- Flashcards -->
+    <string name="flashcards_title">Flashcards</string>
+    <string name="flashcards_description">Spaced-repetition flashcard decks and review schedules will appear here.</string>
+
+    <!-- Tutor -->
+    <string name="tutor_title">AI Tutor</string>
+    <string name="tutor_description">Chat with your AI tutor about any topic. Conversations are powered by the secure backend proxy.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_description">Account details, study statistics and settings will appear here.</string>
+
+    <!-- Admin -->
+    <string name="admin_dashboard_title">Admin overview</string>
+    <string name="admin_dashboard_description">Platform statistics and moderation tools for administrators.</string>
+    <string name="admin_users_title">Manage users</string>
+    <string name="admin_users_description">View, promote or suspend user accounts.</string>
+    <string name="admin_content_title">Manage content</string>
+    <string name="admin_content_description">Review subjects, chapters, topics and generated learning content.</string>
+
+
+    <!-- Provisional phase labels (pending DEVELOPMENT_ROADMAP.md) -->
+    <string name="phase_1_label">Phase 1</string>
+    <string name="phase_2_label">Phase 2</string>
+    <string name="phase_3_label">Phase 3</string>
+    <string name="phase_4_label">Phase 4</string>
+    <string name="phase_5_label">Phase 5</string>
+    <string name="phase_6_label">Phase 6</string>
+    <string name="phase_7_label">Phase 7</string>
+
+    <!-- Profile / admin entry -->
+    <string name="profile_admin_section">Administration</string>
+    <string name="profile_admin_open">Open admin panel</string>
+    <string name="profile_admin_note">Available to administrator accounts from Phase 7.</string>
+
+    <!-- Shared -->
+    <string name="phase_badge_placeholder">Placeholder</string>
+    <string name="phase_coming_soon">Placeholder — functionality ships in %1$s</string>
+    <string name="action_close">Close</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_back">Back</string>
+</resources>

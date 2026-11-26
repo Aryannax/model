@@ -1,0 +1,21 @@
+# --- Secrets / local configuration (never commit) ---
+local.properties
+google-services.json
+*.jks
+*.keystore
+.env
+.env.*
+!.env.example
+
+# --- Gradle / build outputs ---
+.gradle/
+build/
+**/build/
+
+# --- IDE / OS ---
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/

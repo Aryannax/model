@@ -1,0 +1,106 @@
+plugins {
+    id 'com.android.application'
+}
+
+// ---------------------------------------------------------------------------
+// Local configuration (never committed): proxy base URL comes from
+// local.properties — no API keys or secrets are ever stored in this project.
+// ---------------------------------------------------------------------------
+def localProps = new Properties()
+def localPropsFile = rootProject.file("local.properties")
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def proxyBaseUrl = localProps.getProperty("ai.proxy.base.url", "http://10.0.2.2:3000/")
+if (!proxyBaseUrl.endsWith("/")) {
+    proxyBaseUrl = proxyBaseUrl + "/"
+}
+
+android {
+    namespace 'com.aryannax.ailearn'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.aryannax.ailearn"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // Proxy base URL exposed to Java code through BuildConfig.
+        buildConfigField "String", "AI_PROXY_BASE_URL", "\"${proxyBaseUrl}\""
+
+        // Room schema export (JSON) into app/schemas — enables migration testing later.
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+}
+
+dependencies {
+    // --- AndroidX core / UI -------------------------------------------------
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.1'
+    implementation 'com.google.android.material:material:1.12.0'
+
+    // --- Lifecycle / LiveData (MVVM) ---------------------------------------
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.8.4'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.4'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.8.4'
+
+    // --- Navigation Component ----------------------------------------------
+    def nav_version = "2.7.7"
+    implementation "androidx.navigation:navigation-fragment:${nav_version}"
+    implementation "androidx.navigation:navigation-ui:${nav_version}"
+
+    // --- Room ----------------------------------------------------------------
+    def room_version = "2.6.1"
+    implementation "androidx.room:room-runtime:${room_version}"
+    annotationProcessor "androidx.room:room-compiler:${room_version}"
+
+    // --- Firebase (BoM manages versions) ------------------------------------
+    implementation platform('com.google.firebase:firebase-bom:32.7.0')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
+
+    // --- Networking: Retrofit + OkHttp + Gson -------------------------------
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // --- Charts (JitPack) ----------------------------------------------------
+    implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
+
+    // --- Testing -------------------------------------------------------------
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// Firebase google-services plugin is applied ONLY when google-services.json is
+// present, so the project always builds without it (see project-docs).
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+}

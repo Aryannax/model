@@ -1,0 +1,12 @@
+# ---------------------------------------------------------------------------
+# Copy this file to `local.properties` (git-ignored) and adjust the values.
+# Android Studio writes sdk.dir automatically when it opens the project.
+# ---------------------------------------------------------------------------
+# Android SDK location (required for building)
+sdk.dir=/path/to/Android/sdk
+
+# Base URL of the Node.js/Express AI proxy backend (Phase 6).
+# Emulator -> host machine loopback is 10.0.2.2 (not localhost).
+# Always keep the trailing slash. MUST NOT contain any API keys or secrets —
+# Gemini/YouTube secrets live only on the server.
+ai.proxy.base.url=http://10.0.2.2:3000/
